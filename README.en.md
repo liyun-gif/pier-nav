@@ -118,6 +118,7 @@ Then open `http://<NAS-IP>:3390`. Images are rebuilt automatically on every `v*`
 | `LAN_HOST` | – | LAN address used to build card URLs behind fnConnect |
 | `PIER_TOKEN` | – | optional access token |
 | `FALLBACK_HOST` | `127.0.0.1` | last-resort host for card URLs when the request Host is a domain and LAN detection failed |
+| `PIER_BUILD` | baked in | build tag, shown in `/api/healthz` and Settings → About; handy to confirm which build the NAS runs |
 
 ## Security
 

@@ -22,6 +22,8 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Redirect
 from fastapi.staticfiles import StaticFiles
 
 APP_VERSION = "2.1.0"
+# 构建号：每次发布请改这里（或用环境变量 PIER_BUILD 覆盖），方便确认 NAS 上跑的是哪一版
+APP_BUILD = os.environ.get("PIER_BUILD", "").strip() or "2026.12.28.1"
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 STATIC_DIR = BASE_DIR / "static"
@@ -1009,6 +1011,7 @@ def build_payload(req: Request) -> dict[str, Any]:
             "last_error": state.get("last_error", ""),
             "config_error": state.get("config_error", ""),
             "version": APP_VERSION,
+            "build": APP_BUILD,
             "client_host": chart,
             "lan_host": detect_lan_host(),
         },
@@ -1098,7 +1101,7 @@ def sanitize_config(raw: dict[str, Any]) -> dict[str, Any]:
 
 @app.get("/api/healthz")
 async def healthz():
-    return {"ok": True, "last_scan": state["last_scan"], "scanning": state["scanning"], "version": APP_VERSION}
+    return {"ok": True, "last_scan": state["last_scan"], "scanning": state["scanning"], "version": APP_VERSION, "build": APP_BUILD}
 
 
 @app.get("/api/data")

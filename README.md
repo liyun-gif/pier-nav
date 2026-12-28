@@ -126,6 +126,7 @@ docker run -d --name pier-nav -p 3390:3390 \
 | `LAN_HOST` | 空 | 生成卡片链接用的局域网地址（fnConnect 场景） |
 | `PIER_TOKEN` | 空 | 可选访问口令 |
 | `FALLBACK_HOST` | `127.0.0.1` | 最后一层兜底：Host 不是 IP、没填 lan_host/LAN_HOST、自动探测也失败时才用到 |
+| `PIER_BUILD` | 代码内置 | 构建号，显示在 `/api/healthz` 与「设置 → 关于」，用来确认 NAS 上跑的是哪一版 |
 
 ## 工作原理与端口识别规则
 
@@ -175,6 +176,7 @@ uvicorn app.main:app --host 0.0.0.0 --port 3390  # 本地跑（需要能读到 D
 | 容器只监听 127.0.0.1 | 改成监听 0.0.0.0，或反代后用 `pier.url` |
 | 登录页没有标题也想要 | 已经会收录（401/403/407 视为网页入口） |
 | 一个卡片都没有 | `curl http://127.0.0.1:3390/api/healthz` 看 `last_error`，检查 socket 挂载 |
+| 不确定 NAS 上跑的是哪一版 | 设置 → 外观主题 → 底部「关于」看 build 号，或 `curl -s http://127.0.0.1:3390/api/healthz` |
 | 应用中心状态异常 / 桌面图标消失 | `sudo appcenter-cli stop pier.nav && sudo appcenter-cli start pier.nav`（别用 `docker restart`） |
 
 ## 已知限制

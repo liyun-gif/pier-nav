@@ -1013,7 +1013,7 @@ html:has(body.theme-cloud){background-color:#F6F7F9;}
           </div>
           <div class="hint">导出为 pier-config.json；导入会覆盖当前的分组 / 卡片设置 / 自定义入口 / 偏好（保存前会自动保留 config.json.bak）。</div>
         </div>
-        <div class="field"><label>关于</label><div class="hint">Pier v${esc(meta.version||'')} · 容器 ${stats.total_containers||0} 个（运行中 ${stats.running_containers||0}） · 上次扫描：${meta.last_scan ? new Date(meta.last_scan*1000).toLocaleString() : '尚未扫描'}</div></div>
+        <div class="field"><label>关于</label><div class="hint">Pier v${esc(meta.version||'')} (build ${esc(meta.build||'-')}) · 容器 ${stats.total_containers||0} 个（运行中 ${stats.running_containers||0}） · 上次扫描：${meta.last_scan ? new Date(meta.last_scan*1000).toLocaleString() : '尚未扫描'}</div></div>
         <div class="field"><label>关于自动发现</label><div class="hint">Pier 每 60 秒读取一次 Docker 运行中容器，探测宿主机映射端口是否返回网页，并自动抓取页面标题与网站图标。未发布端口的容器不会显示在卡片墙上。如需精细控制，也支持容器标签：pier.name（名称）、pier.url（自定义地址）、pier.port（指定端口）、pier.group（分组）、pier.icon（图标）、pier.desc（备注）、pier.hide=true（排除）。一个容器映射多个网页端口时，主端口作为卡片入口，其余端口会以可点击的小标签显示在卡片上（如「8091 管理台」），点击标签直接打开对应页面。</div></div>`;
       $$('[data-set-theme]', body).forEach(b => b.onclick = () => { applyTheme(b.dataset.setTheme); renderSettingsBody(); });
       $$('[data-set-layout]', body).forEach(b => b.onclick = () => { applyLayout(b.dataset.setLayout); renderSettingsBody(); });

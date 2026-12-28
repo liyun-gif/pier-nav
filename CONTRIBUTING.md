@@ -22,10 +22,11 @@ The tests only use the standard library and ship minimal `fastapi` / `httpx` stu
 
 ## Before opening a PR
 
-1. `python -m py_compile app/main.py`
-2. `python -m unittest discover -s tests -v`
-3. If you touched the UI, open it against a real Docker host and check 500 px / 1024 px / 1500 px widths and all four themes.
-4. Update `README.md` (Chinese, primary) + `README.en.md` (English) for user-visible changes — keep the two in sync, and add a line to `CHANGELOG.md`.
+1. Bump `APP_BUILD` in `app/main.py` (e.g. `2026.12.28.2`) so deployments are identifiable from `/api/healthz`
+2. `python -m py_compile app/main.py`
+3. `python -m unittest discover -s tests -v`
+4. If you touched the UI, open it against a real Docker host and check 500 px / 1024 px / 1500 px widths and all four themes.
+5. Update `README.md` (Chinese, primary) + `README.en.md` (English) for user-visible changes — keep the two in sync, and add a line to `CHANGELOG.md`.
 
 ## Scope
 
