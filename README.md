@@ -80,17 +80,26 @@ cd pier-nav
 docker compose up -d --build      # host 网络，端口 3390
 ```
 
-不用 host 网络的话，把探测地址指向宿主机：
+不想 clone 仓库，直接拉现成镜像（GHCR，amd64 / arm64）：
+
+```bash
+docker pull ghcr.io/liyun-gif/pier-nav:v2.1.0
+docker run -d --name pier-nav --network host \
+  -v /var/run/docker.sock:/var/run/docker.sock:ro \
+  -v ./data:/data \
+  -e PORT=3390 \
+  ghcr.io/liyun-gif/pier-nav:v2.1.0
+```
+
+不用 host 网络的话，把探测地址指向宿主机（bridge 网络下把 `-e PROBE_HOST=host.docker.internal` 加上，并按需改 `-p`）：
 
 ```bash
 docker run -d --name pier-nav -p 3390:3390 \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   -v ./data:/data \
   -e PROBE_HOST=host.docker.internal \
-  pier-nav:2.1.0
+  ghcr.io/liyun-gif/pier-nav:v2.1.0
 ```
-
-打上版本 tag 后 `.github/workflows/release.yml` 会自动把镜像发到 GHCR；不发镜像也没影响，本地 build 即可。
 
 ## 用 label 精确控制某个容器（可选，不配也能自动识别）
 

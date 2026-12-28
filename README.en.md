@@ -76,17 +76,22 @@ cd pier-nav
 docker compose up -d --build      # host network, port 3390
 ```
 
-Bridge network instead of host? Pier probes services through `PROBE_HOST`, so point it at the Docker host:
+Or pull the prebuilt image from GHCR (multi-arch: `linux/amd64`, `linux/arm64`):
 
 ```bash
-docker run -d --name pier-nav -p 3390:3390 \
+docker pull ghcr.io/liyun-gif/pier-nav:v2.1.0
+docker run -d --name pier-nav --network host \
   -v /var/run/docker.sock:/var/run/docker.sock:ro \
   -v ./data:/data \
-  -e PROBE_HOST=host.docker.internal \
-  pier-nav:2.1.0
+  -e PORT=3390 \
+  ghcr.io/liyun-gif/pier-nav:v2.1.0
 ```
 
-Then open `http://<NAS-IP>:3390`. A GHCR image is published automatically once you tag a release (`.github/workflows/release.yml`); until then, build locally.
+Bridge network instead of host? Pier probes services through `PROBE_HOST`, so add
+`-e PROBE_HOST=host.docker.internal` and publish the port with `-p 3390:3390`.
+
+Then open `http://<NAS-IP>:3390`. Images are rebuilt automatically on every `v*` tag
+(`.github/workflows/release.yml`), and you can also build locally with `docker build -t pier-nav .`.
 
 ## Tell Pier how a container should show up (optional)
 
