@@ -1,0 +1,13 @@
+appname               = pier.nav
+version               = 2.1.0
+display_name          = Pier 应用导航
+desc                  = Pier 是飞牛 Docker 应用的毛玻璃卡片墙导航页，自动发现运行中的网页容器（支持 host 网络与多端口入口），支持卡片大小/主题切换、分组与拖动排序、自定义入口、配置导出导入与备份，并可通过 fnConnect 外网访问。
+platform              = all
+source                = thirdparty
+maintainer            = Pier
+distributor           = Pier
+os_min_version        = 0.9.27
+desktop_uidir         = ui
+desktop_applaunchname = pier.nav.url
+service_port          = 3390
+checkport             = true

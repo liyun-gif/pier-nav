@@ -1,0 +1,51 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please fill in as much as you can — the Docker/fnOS setup is usually the reason something is not discovered.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      placeholder: A container is missing from the wall / a card link is wrong / sorting did not save ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations:
+      required: true
+  - type: dropdown
+    id: deploy
+    attributes:
+      label: Deployment
+      options:
+        - fnOS App Center (FPK)
+        - docker compose (host network)
+        - docker run (bridge network)
+        - other
+    validations:
+      required: true
+  - type: textarea
+    id: healthz
+    attributes:
+      label: Output of `curl http://127.0.0.1:3390/api/healthz`
+      description: Shows version, scanning state, last scan time and the last scan error.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: container
+    attributes:
+      label: `docker inspect` of the affected container (ports / network mode / labels)
+      description: Redact anything private. Especially `HostConfig.NetworkMode`, `HostConfig.PortBindings`, `Config.ExposedPorts`, `Config.Env`, `Config.Labels`.
+      render: console
+  - type: textarea
+    id: logs
+    attributes:
+      label: Container logs
+      render: text

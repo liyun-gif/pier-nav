@@ -1,0 +1,31 @@
+services:
+  pier-nav:
+    build: .
+    image: pier-nav:2.1.0
+    container_name: pier-nav
+    restart: unless-stopped
+    network_mode: host
+    working_dir: /app
+    command: ["python", "-m", "uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "3390"]
+    environment:
+      HTTP_PROXY: ""
+      HTTPS_PROXY: ""
+      http_proxy: ""
+      https_proxy: ""
+      NO_PROXY: "*"
+      PYTHONUNBUFFERED: "1"
+      PORT: "3390"
+      PROBE_HOST: "127.0.0.1"
+      TZ: Asia/Shanghai
+      SCAN_INTERVAL: "60"
+      # 通过 fnConnect 域名访问、且自动探测不到局域网 IP 时，取消下面这行注释并填 NAS 的局域网 IP
+      # LAN_HOST: "192.168.1.100"
+      # PIER_TOKEN: "换成你的访问口令"   # 可选：设置后打开页面要带 ?token=口令
+    volumes:
+      - ./app:/app/app:ro
+      - ./static:/app/static:ro
+      - ./data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      pier.hide: "true"
+      pier.name: "应用导航"

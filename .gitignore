@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node tooling (local only)
+node_modules/
+
+# runtime data & deps
+data/
+pydeps/
+*.db
+*.db-*
+*.sqlite*
+*.log
+*.tmp
+
+# secrets / local env
+.env
+.env.*
+.harness_secret
+
+# FPK build output (built on the NAS with fnpack, published to GitHub Releases)
+*.fpk
+fnos-fpk-build/
+
+# editor / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

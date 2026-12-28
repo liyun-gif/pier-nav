@@ -1,0 +1,24 @@
+#!/bin/bash
+# Pier 导航页：容器由飞牛应用中心（docker-project）负责启停，这里只做状态检查
+is_docker_running () {
+    docker inspect -f '{{.State.Running}}' pier-nav 2>/dev/null | grep -q '^true$'
+}
+
+case $1 in
+start)
+    exit 0
+    ;;
+stop)
+    exit 0
+    ;;
+status)
+    if is_docker_running; then
+        exit 0
+    else
+        exit 3
+    fi
+    ;;
+*)
+    exit 1
+    ;;
+esac

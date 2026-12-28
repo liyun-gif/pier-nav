@@ -1,0 +1,44 @@
+services:
+  pier-nav:
+    image: python:3.12-slim
+    container_name: pier-nav
+    restart: unless-stopped
+    network_mode: host
+    working_dir: /app
+    # 依赖优先用宿主机预置的 /vol1/1000/pier-nav/pydeps（只读挂到 /pydeps）；
+    # 如果没预置，启动时会自动在容器里临时安装一次（需要容器能访问 PyPI / 镜像站）。
+    command:
+      - sh
+      - -c
+      - |
+        if ! python -c "import fastapi, uvicorn, httpx" >/dev/null 2>&1; then
+          echo "[pier] 未找到 Python 依赖，尝试临时安装…"
+          pip install --no-cache-dir -q --retries 1 --timeout 20 -i https://pypi.tuna.tsinghua.edu.cn/simple -r /app/requirements.txt \
+            || pip install --no-cache-dir -q --retries 1 --timeout 20 -r /app/requirements.txt \
+            || echo "[pier] 依赖安装失败：请检查网络，或在 /vol1/1000/pier-nav/pydeps 预置依赖"
+        fi
+        exec python -m uvicorn app.main:app --host 0.0.0.0 --port 3390
+    environment:
+      - TZ=Asia/Shanghai
+      - PROBE_HOST=127.0.0.1
+      - PORT=3390
+      - SCAN_INTERVAL=60
+      - PYTHONPATH=/pydeps
+      - PYTHONUNBUFFERED=1
+      - HTTP_PROXY=
+      - HTTPS_PROXY=
+      - http_proxy=
+      - https_proxy=
+      - NO_PROXY=*
+      # - LAN_HOST=192.168.1.100
+      # - PIER_TOKEN=换成你的访问口令（可选，设置后打开页面要带 ?token=口令）
+    volumes:
+      - /vol1/1000/pier-nav/app:/app/app:ro
+      - /vol1/1000/pier-nav/static:/app/static:ro
+      - /vol1/1000/pier-nav/requirements.txt:/app/requirements.txt:ro
+      - /vol1/1000/pier-nav/pydeps:/pydeps:ro
+      - /vol1/1000/pier-nav/data:/data
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+    labels:
+      pier.hide: "true"
+      pier.name: "Pier"
